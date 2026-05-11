@@ -10,6 +10,11 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const MONGO_URI = process.env.MONGO_URI!;
 
+if (!process.env.NEBIUS_API_KEY) {
+  console.error('Error: NEBIUS_API_KEY is not set in .env');
+  process.exit(1);
+}
+
 app.use(express.json());
 
 mongoose
