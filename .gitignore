@@ -1,9 +1,11 @@
+
 node_modules/
 dist/
-.eslintcache
-build/
-*.log
-.env*
-.DS_Store
-coverage/
 uploads/
+.env
+
+-.eslintcache
+-build/
+-*.log
+-.DS_Store
+-coverage/
