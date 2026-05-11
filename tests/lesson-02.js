@@ -40,6 +40,18 @@ await test('GET /health — server is running on port 3000', async () => {
   expect(body.status, 'body.status').toBe('ok');
 });
 
+await test('GET /health — port comes from process.env.PORT', async () => {
+  const res = await fetch(`${BASE}/health`);
+  const body = await res.json();
+  expect(body.port, 'body.port').toBe('3000');
+});
+
+await test('GET /health — mongoUri comes from process.env.MONGO_URI', async () => {
+  const res = await fetch(`${BASE}/health`);
+  const body = await res.json();
+  expect(body.mongoUri, 'body.mongoUri').toBe('mongodb://127.0.0.1:27017/articles');
+});
+
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail === 0) {
   const code = Buffer.from('dHo4LWZ2bmM=', 'base64').toString();
