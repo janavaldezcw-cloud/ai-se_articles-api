@@ -13,6 +13,10 @@ mongoose
   .then(() => console.log('MongoDB connected'))
   .catch((err) => console.error('MongoDB connection error', err));
 
+app.get('/health', (_, res) => {
+  res.json({ status: 'ok' });
+});
+
 app.use(router);
 app.use(errorHandler);
 
