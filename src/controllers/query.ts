@@ -4,7 +4,7 @@ import Chunk from '../models/chunk.js';
 import { createEmbedding } from '../utils/embeddings.js';
 import { rankBySimilarity } from '../utils/vector-search.js';
 
-const LLM_MODEL = 'meta-llama/Meta-Llama-3.1-8B-Instruct';
+const LLM_MODEL = 'Qwen/Qwen3-32B';
 
 let client: OpenAI;
 
