@@ -1,14 +1,20 @@
 import type { Request, Response } from 'express';
 import { readFileSync } from 'fs';
 import { PDFParse } from 'pdf-parse';
-import { Document } from '../models/document.js';
+import Document from '../models/document.js';
 import Chunk from '../models/chunk.js';
-import { chunkText } from '../utils/chunkText.js';
-
+import { chunkText } from '../utils/chunk.js';
+import { error } from 'console';
 
 export const uploadDocument = async (req: Request, res: Response) => {
   if (!req.file) {
-    // TODO - 400 { success: false, data: null, error: { message: 'File is required' } }
+    res.status(400).json({
+        success:false,
+        data:null,
+        error: {
+            message: 'File is required'
+        }
+    })
     return;
   }
 
@@ -40,5 +46,21 @@ export const uploadDocument = async (req: Request, res: Response) => {
     )
   );
 
-  // TODO - 201 response
+  res.status(201).json({
+    success:true,
+    data:document,
+    error:null
+  })
+}
+
+export const getDocuments = async (_req: Request,res: Response ) => {
+  const documents =  await Document.find({})
+
+
+        res.status(200).json({
+            success:true,
+            data:documents,
+            error:null
+        })
+
 }

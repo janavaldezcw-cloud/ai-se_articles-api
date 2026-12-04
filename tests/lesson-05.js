@@ -19,7 +19,7 @@ async function test(label, fn) {
       console.log(`❌ ${label} — ${err.message}`);
       fail++;
     }
-  }
+  } 
 }
 
 function expect(value, label) {
